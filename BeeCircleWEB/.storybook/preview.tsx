@@ -1,0 +1,63 @@
+import { definePreview } from '@storybook/react-vite';
+import addonA11y from '@storybook/addon-a11y';
+import addonDocs from '@storybook/addon-docs';
+import addonMsw from 'msw-storybook-addon';
+import { BeeCircleThemeProvider } from '../src/design-system/theme';
+import * as mswStorybookAddon from 'msw-storybook-addon/preview';
+
+const viewport = (
+  name: string,
+  width: number,
+  height: number,
+  type: 'mobile' | 'tablet' | 'desktop',
+) => ({
+  name,
+  styles: { width: `${width}px`, height: `${height}px` },
+  type,
+});
+
+export default definePreview({
+  addons: [addonA11y(), addonDocs(), addonMsw(), mswStorybookAddon],
+  tags: ['autodocs'],
+  globalTypes: {
+    theme: {
+      description: 'Motyw BeeCircle',
+      toolbar: {
+        title: 'Motyw',
+        icon: 'mirror',
+        dynamicTitle: true,
+        items: [
+          { value: 'light', title: 'Modern Honey (jasny)' },
+          { value: 'dark', title: 'Forest Premium (ciemny)' },
+        ],
+      },
+    },
+  },
+  initialGlobals: { theme: 'light' },
+  decorators: [
+    // Toolbar theme drives the scheme; remount on change, no persistence between stories.
+    (Story, { globals }) => {
+      const scheme = globals.theme === 'dark' ? 'dark' : 'light';
+      return (
+        <BeeCircleThemeProvider key={scheme} defaultMode={scheme} storageManager={null}>
+          <Story />
+        </BeeCircleThemeProvider>
+      );
+    },
+  ],
+  parameters: {
+    layout: 'padded',
+    controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
+    a11y: { test: 'error' },
+    viewport: {
+      options: {
+        mobile360: viewport('Telefon 360', 360, 780, 'mobile'),
+        mobile430: viewport('Telefon 430', 430, 932, 'mobile'),
+        tabletPortrait: viewport('Tablet pion 834', 834, 1194, 'tablet'),
+        tabletLandscape: viewport('Tablet poziom 1194', 1194, 834, 'tablet'),
+        laptop: viewport('Laptop 1280', 1280, 800, 'desktop'),
+        desktop: viewport('Desktop 1440', 1440, 900, 'desktop'),
+      },
+    },
+  },
+});
