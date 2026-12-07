@@ -17,6 +17,7 @@ Dependency rule: design-system → (nothing app-specific); features → design-s
 
 ## Data
 Typed `apiClient` (fetch, ProblemDetails errors) → feature query hooks → components. MSW simulates proposed ASP.NET Core endpoints; enabled only by `VITE_ENABLE_MSW=true`. Dates ISO, money in grosz. Multi-association data scoped by `associationId`.
+`src/shared/api`: `apiClient` (base `VITE_API_BASE_URL`, default `/api`; errors → `ApiError` from ProblemDetails, status 0 = network; aborts rethrown). `src/app/providers`: QueryClient (staleTime 30s, no retry on 4xx, 1 retry on 5xx/network). `src/mocks`: `handlers/` (aggregated), `browser.ts` (worker, started before render), `node.ts` (Vitest, unhandled = error), `utils` (`withSimulation`: latency `VITE_MOCK_LATENCY_MS`, errors via `x-mock-error` header or `?mockError=` → ProblemDetails). Stories override with `beforeEach({ msw }) { msw.use(...) }`.
 
 ## RBAC
 Permission keys (e.g. `members.create`), roles = sets of permissions, user effective permissions = union in selected association, default deny. `can()` gates routes, navigation, actions. UI-only — real authorization belongs to the backend.

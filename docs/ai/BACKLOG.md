@@ -12,11 +12,11 @@ Paths relative to `BeeCircleWEB/` unless noted.
 | WEB-006 | Atoms | 004 | P0 | DONE | Wrappers only where BeeCircle-specific (Avatar initials, StatusChip, CountBadge…); MUI defaults via theme overrides; stories + tests for behaviour | src/design-system/atoms |
 | WEB-007 | Molecules | 006 | P0 | DONE | FormField, SearchField, PasswordField, NavigationItem, MemberListItem, Member*Badge, Event/Message/Protocol/Chronicle/Document/Award cards, QuickActionCard, StatisticCard, EmptyState, ErrorState, ConfirmDialog, FilterBar | src/design-system/molecules |
 | WEB-008 | Shell organisms | 007 | P0 | DONE | AppHeader, Sidebar, NavigationRail, MobileWebNavigation, NotificationCenter, MembershipCard; responsive stories | src/design-system/organisms |
-| WEB-009 | Templates | 008 | P1 | TODO | ApplicationLayout, AuthenticationLayout, ListLayout, DetailsLayout, MasterDetailLayout, FormLayout | src/design-system/templates |
+| WEB-009 | Templates | 008 | P1 | DONE | ApplicationLayout, AuthenticationLayout, ListLayout, DetailsLayout, MasterDetailLayout, FormLayout | src/design-system/templates |
 | WEB-010 | Design QA milestone (component library) | 009 | P0 | BLOCKED | screenshots vs approved Figma both themes; blocked: Figma MCP unavailable (D011) | reports/design-qa |
-| WEB-011 | Mock API foundation | 002 | P0 | TODO | apiClient + ProblemDetails, env switch, TanStack Query provider, MSW browser/node setup, latency/error simulation, tests | src/shared/api, src/mocks |
-| WEB-012 | Auth mock + RBAC + routing shell | 009,011 | P0 | TODO | demo login, association select, session, logout, can(), guarded routes/nav, demo role switch; tests | src/app, src/features/authentication, src/shared/permissions |
-| WEB-013 | Backend learning docs skeleton | 011 | P1 | TODO | docs/backend-learning/* created, learning path, contract template | docs/backend-learning |
+| WEB-011 | Mock API foundation | 002 | P0 | DONE | apiClient + ProblemDetails, env switch, TanStack Query provider, MSW browser/node setup, latency/error simulation, tests | src/shared/api, src/mocks |
+| WEB-012 | Auth mock + RBAC + routing shell | 009,011 | P0 | DONE | demo login, association select, session, logout, can(), guarded routes/nav, demo role switch; tests | src/app, src/features/authentication, src/shared/permissions |
+| WEB-013 | Backend learning docs skeleton | 011 | P1 | DONE | docs/backend-learning/* created, learning path, contract template | docs/backend-learning |
 | WEB-014 | Dashboard (member/board/admin) | 012 | P0 | TODO | role-based dashboard per tablet-light reference | src/features/dashboard |
 | WEB-015 | Members | 012 | P0 | TODO | list/search/filter/pagination, create/edit (RHF+Zod), details, archive, member without account; tests | src/features/members |
 | WEB-016 | Roles & permissions mgmt | 015 | P0 | TODO | preset+custom roles, multi-role assignment, permissions manager | src/features/roles |

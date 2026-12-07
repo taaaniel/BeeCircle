@@ -2,9 +2,8 @@ import { definePreview } from '@storybook/react-vite';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import addonMsw from 'msw-storybook-addon';
-import { LocaleProvider } from '../src/design-system/i18n';
+import { isLocale, localeNames, locales, LocaleProvider } from '../src/design-system/i18n';
 import { BeeCircleThemeProvider } from '../src/design-system/theme';
-import * as mswStorybookAddon from 'msw-storybook-addon/preview';
 
 const viewport = (
   name: string,
@@ -18,7 +17,16 @@ const viewport = (
 });
 
 export default definePreview({
-  addons: [addonA11y(), addonDocs(), addonMsw(), mswStorybookAddon],
+  addons: [
+    addonA11y(),
+    addonDocs(),
+    // App handlers are initial handlers; override per story with `beforeEach({ msw }) { msw.use(...) }`.
+    addonMsw(async () => {
+      const { worker } = await import('../src/mocks/browser');
+      await worker.start({ quiet: true, onUnhandledFrame: 'bypass' });
+      return worker;
+    }),
+  ],
   tags: ['autodocs'],
   globalTypes: {
     theme: {
@@ -39,10 +47,7 @@ export default definePreview({
         title: 'Language',
         icon: 'globe',
         dynamicTitle: true,
-        items: [
-          { value: 'en', title: 'English' },
-          { value: 'pl', title: 'Polski' },
-        ],
+        items: locales.map((value) => ({ value, title: localeNames[value] })),
       },
     },
   },
@@ -57,9 +62,9 @@ export default definePreview({
         </BeeCircleThemeProvider>
       );
     },
-    // Toolbar locale (EN default, the app itself is Polish); remount on change like the theme.
+    // Toolbar locale (EN default, the app defaults to Polish); remount on change like the theme.
     (Story, { globals }) => {
-      const locale = globals.locale === 'pl' ? 'pl' : 'en';
+      const locale = isLocale(globals.locale) ? globals.locale : 'en';
       return (
         <LocaleProvider key={locale} locale={locale}>
           <Story />

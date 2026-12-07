@@ -1,16 +1,14 @@
-import Typography from '@mui/material/Typography';
-import { ThemeModeToggle } from './design-system/theme';
-import { Page } from './App.styles';
+import { BrowserRouter } from 'react-router-dom';
+import { AppRoutes } from './app/AppRoutes';
+import { AuthProvider } from './features/authentication';
 
-/** Temporary shell until WEB-012 adds routing and layouts. */
+/** App root: router + demo auth (session, selected association, permissions). */
 export function App() {
   return (
-    <Page as="main" maxWidth="md">
-      <Typography variant="h1">BeeCircle</Typography>
-      <Typography color="text.secondary">
-        Aplikacja dla kół pszczelarskich — wersja demonstracyjna.
-      </Typography>
-      <ThemeModeToggle />
-    </Page>
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
   );
 }

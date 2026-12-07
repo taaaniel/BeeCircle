@@ -23,4 +23,4 @@ export const typeScale = {
 /** Minimum interactive target size (WCAG 2.2 target size, older users). */
 export const touchTarget = 48;
 
-export const breakpoints = { xs: 0, sm: 600, md: 900, lg: 1200, xl: 1536 } as const;
+export const breakpoints = { xs: 0, sm: 600, md: 768, lg: 1200, xl: 1536 } as const;

@@ -40,3 +40,11 @@ Status: TODO / WIP / DONE (story + tests where behaviour). Path relative to BeeC
 | MobileWebNavigation | organism | organisms/MobileWebNavigation | Organisms/MobileWebNavigation | yes | DONE | <md; max 5 items (`maxMobileNavItems`), safe-area padding |
 | NotificationCenter | organism | organisms/NotificationCenter | Organisms/NotificationCenter | unit + play | DONE | bell + CountBadge → Popover dialog, links, `onMarkAllRead`, EmptyState |
 | MembershipCard | organism | organisms/MembershipCard | Organisms/MembershipCard | story a11y | DONE | name, association, number, `validUntil`, MemberStatusBadge; QR → WEB-017 |
+| ApplicationLayout | template | templates/ApplicationLayout | Templates/ApplicationLayout | yes (matchMedia mock) | DONE | skip link → `<main>` (tabIndex -1, only scroll area); renders one nav via `useMediaQuery`: Sidebar ≥lg, NavigationRail md–lg, MobileWebNavigation <md; `header: AppHeaderProps` (h1 = header title), `associationName` |
+| AuthenticationLayout | template | templates/AuthenticationLayout | Templates/AuthenticationLayout | story a11y | DONE | `<main>` + centered card: Logo, h1 `title`, `description`, children; HoneycombPattern corners |
+| ListLayout | template | templates/ListLayout | Templates/ListLayout | story a11y | DONE | section h2 `title`, `description`, `primaryAction` (full width <sm), `filters`, children list, `pagination` |
+| DetailsLayout | template | templates/DetailsLayout | Templates/DetailsLayout | story a11y | DONE | `backHref`/`backLabel` ("Wstecz"), h2 `title`, `meta`, `actions`, children + `aside` column ≥md |
+| MasterDetailLayout | template | templates/MasterDetailLayout | Templates/MasterDetailLayout | yes + play | DONE | `list`/`detail` side by side ≥md; <md one pane by `showDetail`, back button → `onBack` |
+| FormLayout | template | templates/FormLayout | Templates/FormLayout | yes + play | DONE | `<form>` labelled by h2 `title`, `onSubmit`, fields, sticky `cancelAction`/`submitAction` bar |
+| PageTitle/PageHeader (styles) | template (internal) | templates/PageHeading.styles.ts | via templates | — | DONE | shared h2 heading/actions row; page h1 lives in AppHeader |
+| LanguageFlag | atom | atoms/LanguageFlag | Atoms/LanguageFlag | yes | DONE | 11 inline SVG flags, aria-hidden, 3:2 |

@@ -13,5 +13,5 @@ Current: Web MVP, component library (Atomic Design), Storybook, mock API (MSW) p
 - Business components never import mocks; data goes through typed API client + TanStack Query.
 - Figma (read-only): https://www.figma.com/design/Idr7ZNVvfadihMK3plcXk5 — mapping in `docs/ai/DESIGN_MAP.md`; without Figma MCP use `design/references/` and mark visual QA as BLOCKED, never PASS.
 - Main session = orchestrator; delegate only when specialization adds value; give agents task ID, files, criteria only. Use direct tools for small tasks.
-- Git: inspect status first, preserve user changes, no destructive ops, no push; commit only when the user authorizes.
-- After each task update BACKLOG, STATUS, one WORKLOG line, DECISIONS only when durable. Never mark DONE without evidence (typecheck/tests/build output).
+- Git: inspect status first, preserve user changes, no destructive ops, no push; commit only when the user authorizes. Never add `Co-Authored-By` or other AI attribution lines to commits or PRs.
+- After each task update BACKLOG, STATUS, one WORKLOG line, DECISIONS only when durable; at the end of each session append a dated entry to `docs/HISTORY.md`. Never mark DONE without evidence (typecheck/tests/build output).

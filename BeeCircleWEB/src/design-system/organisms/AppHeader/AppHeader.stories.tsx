@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import EventOutlined from '@mui/icons-material/EventOutlined';
 import { expect, fn, waitFor, within } from 'storybook/test';
 import preview from '#storybook/preview';
 import { SearchField } from '../../molecules';
@@ -39,6 +40,10 @@ const meta = preview.meta({
 
 export const Desktop = meta.story({
   args: { search: <DemoSearch /> },
+  globals: { viewport: { value: 'desktop', isRotated: false } },
+});
+export const WithModuleIcon = meta.story({
+  args: { title: 'Events', icon: <EventOutlined /> },
   globals: { viewport: { value: 'desktop', isRotated: false } },
 });
 export const DesktopDark = meta.story({

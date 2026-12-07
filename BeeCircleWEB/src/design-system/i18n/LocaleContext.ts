@@ -1,9 +1,13 @@
 import { createContext } from 'react';
+import type { Locale } from './locales';
 
-export type Locale = 'pl' | 'en';
-
-/** Intl locale used for dates and numbers. */
-export const intlLocales: Record<Locale, string> = { pl: 'pl-PL', en: 'en-GB' };
+export interface LocaleContextValue {
+  locale: Locale;
+  setLocale: (locale: Locale) => void;
+}
 
 /** Polish by default, so components work without a provider. */
-export const LocaleContext = createContext<Locale>('pl');
+export const LocaleContext = createContext<LocaleContextValue>({
+  locale: 'pl',
+  setLocale: () => {},
+});

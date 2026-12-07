@@ -1,6 +1,6 @@
 import type { Messages } from './pl';
 
-/** English strings (Storybook); must match the Polish shape. */
+/** English strings (Storybook default); must match the Polish shape. */
 export const en: Messages = {
   brand: { name: 'BeeCircle' },
   navigation: { main: 'Main menu', badge: 'new' },
@@ -31,7 +31,10 @@ export const en: Messages = {
     locked: 'Locked',
   },
   searchField: { label: 'Search', placeholder: 'Search…', clear: 'Clear search' },
-  appHeader: { userMenu: 'User menu', signOut: 'Sign out' },
+  appHeader: {
+    userMenu: (language: string) => `User menu, language: ${language}`,
+    signOut: 'Sign out',
+  },
   membershipCard: {
     title: 'Membership card',
     memberNumber: (value: string) => `Member no. ${value}`,
@@ -48,4 +51,5 @@ export const en: Messages = {
     emptyDescription: 'New updates will appear here.',
   },
   themeMode: { label: 'Theme', light: 'Light', dark: 'Dark', system: 'System' },
+  layout: { skipToContent: 'Skip to content', back: 'Back' },
 };

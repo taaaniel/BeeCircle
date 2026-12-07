@@ -9,6 +9,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 export default defineConfig([
   globalIgnores([
     'dist',
+    'dist-e2e',
     'storybook-static',
     'coverage',
     'playwright-report',

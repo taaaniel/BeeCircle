@@ -4,6 +4,9 @@ Web MVP now (responsive desktop/tablet/mobile browser); native Android/iOS later
 ## Identity and roles
 Separate member record from app account (members without phones remain in register). Technical association administrator creates/invites accounts, assigns president and multiple configurable roles, manages access. Super admin manages association setup. Preset roles: president, vice-president, treasurer, deputy treasurer, secretary, minute-taker, chronicler, communications coordinator, events coordinator, audit committee, member. Custom role has explicit permission keys; effective permissions are union within selected association. President is not automatically technical admin. Default deny. Separate member honorary status from authorization. Roles can be combined; no cross-association data leaks in UI/mock repository.
 
+## Association context (core rule)
+One user account can belong to **several associations** and hold **different roles in each** (e.g. treasurer in association A, plain member in association B; several roles in one association are allowed too). The **selected association** is the working context: navigation, dashboards, data and effective permissions (union of the user's roles in that association only) all follow it. Switching association switches the whole context; nothing from another association is ever shown or editable. Personal preferences (language, theme) belong to the user, not to an association.
+
 ## MVP acceptance by module
 - Authentication: mocked sign-in, invitation, association selection, reset screen; explicit demo mode. Member dashboard, board dashboard, technical admin dashboard, treasurer dashboard; permission-aware navigation.
 - Members: searchable list, filters, create/edit/archive, member profile, contact details, joining date, membership number, status, bee colony count, history, account invite mock; no hard delete. View personal profile; other members' private data only if authorized.

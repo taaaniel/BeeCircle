@@ -32,7 +32,10 @@ export const pl = {
     locked: 'Zablokowany',
   },
   searchField: { label: 'Szukaj', placeholder: 'Szukaj…', clear: 'Wyczyść wyszukiwanie' },
-  appHeader: { userMenu: 'Menu użytkownika', signOut: 'Wyloguj' },
+  appHeader: {
+    userMenu: (language: string) => `Menu użytkownika, język: ${language}`,
+    signOut: 'Wyloguj',
+  },
   membershipCard: {
     title: 'Legitymacja członkowska',
     memberNumber: (value: string) => `Nr członkowski: ${value}`,
@@ -50,6 +53,7 @@ export const pl = {
     emptyDescription: 'Nowe informacje pojawią się tutaj.',
   },
   themeMode: { label: 'Motyw', light: 'Jasny', dark: 'Ciemny', system: 'Systemowy' },
+  layout: { skipToContent: 'Przejdź do treści', back: 'Wstecz' },
 };
 
 export type Messages = typeof pl;
