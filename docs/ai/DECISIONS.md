@@ -7,6 +7,7 @@ Format: ID — date — decision. Reason. Consequences.
 - D009 — 2026-12-07 — ESLint (flat config) replaces template oxlint, per agreed stack.
 - D010 — 2026-12-07 — MUI theme: one `createTheme` with `colorSchemes` + `cssVariables` (`colorSchemeSelector: 'data'`), mode via `useColorScheme`; installed official MUI skills material-ui-theming/styling (v9). Project rule overrides MUI guidance: no `sx` in business components.
 - D011 — 2026-12-07 — Figma MCP not configured; provisional design from `design/references/*.png`; visual QA BLOCKED until Figma access.
-- D012 — 2026-12-07 — git initialized locally (no commits until user authorizes).
+- D012 — 2026-12-07 — Git repo at repo root, remote origin github.com/taaaniel/BeeCircle (main). Commit/push only when the user authorizes.
 - D013 — 2026-12-07 — Storybook 11 CSF Next (`preview.meta/story`, import `#storybook/preview`), stories tested via @storybook/addon-vitest in Chromium with a11y `test: 'error'`. Toolbar theme remounts `BeeCircleThemeProvider` with `storageManager={null}` (no effect-based sync).
 - D014 — 2026-12-07 — MUI 9 removed system props on Stack/Typography: layout via `styled` in `*.styles.ts`; dynamic style values via typed styled props (`shouldForwardProp`), no inline `style`.
+- D015 — 2026-12-07 — Atoms: only UserAvatar, StatusChip, CountBadge are wrappers; Button/IconButton/TextField/Checkbox/Radio/Switch/Select/Divider/Skeleton/Progress/Tooltip/Link are used directly from MUI, styled by theme overrides. Honey (#F5B82E) never used as text on light surfaces (contrast); text/warning use text.primary.

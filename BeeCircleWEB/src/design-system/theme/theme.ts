@@ -78,6 +78,8 @@ export const theme = createTheme({
       defaultProps: { disableElevation: true },
       styleOverrides: {
         root: { minHeight: touchTarget, borderRadius: radius.md, paddingInline: 20 },
+        // Honey on cream fails contrast: text buttons use body text color.
+        text: ({ theme }) => ({ color: theme.vars.palette.text.primary }),
         outlined: ({ theme }) => ({
           borderColor: theme.vars.palette.primary.main,
           color: theme.vars.palette.text.primary,
@@ -99,6 +101,27 @@ export const theme = createTheme({
         }),
       },
     },
+    MuiAvatar: {
+      styleOverrides: {
+        colorDefault: ({ theme }) => ({
+          backgroundColor: `rgb(${theme.vars.palette.primary.mainChannel} / 0.22)`,
+          color: theme.vars.palette.text.primary,
+          fontWeight: 700,
+        }),
+      },
+    },
+    MuiLink: {
+      defaultProps: { underline: 'hover' },
+      styleOverrides: {
+        root: ({ theme }) => ({ color: theme.vars.palette.text.primary, fontWeight: 600 }),
+      },
+    },
+    MuiLinearProgress: {
+      styleOverrides: {
+        root: { height: 8, borderRadius: radius.pill },
+        bar: { borderRadius: radius.pill },
+      },
+    },
     MuiPaper: {
       styleOverrides: { root: { backgroundImage: 'none' } },
     },
@@ -113,11 +136,15 @@ export const theme = createTheme({
       },
     },
     MuiChip: {
-      styleOverrides: { root: { borderRadius: radius.pill, fontWeight: 600 } },
+      styleOverrides: { root: { borderRadius: radius.pill }, label: { fontWeight: 600 } },
     },
     MuiOutlinedInput: {
       styleOverrides: {
-        root: { borderRadius: radius.md, minHeight: touchTarget },
+        root: ({ theme }) => ({
+          borderRadius: radius.md,
+          minHeight: touchTarget,
+          backgroundColor: theme.vars.palette.background.paper,
+        }),
       },
     },
     MuiTextField: {
