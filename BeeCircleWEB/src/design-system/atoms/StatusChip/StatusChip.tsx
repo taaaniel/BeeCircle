@@ -7,7 +7,7 @@ export interface StatusChipProps {
   icon?: ReactElement;
 }
 
-/** Status pill (e.g. "Aktywny", "Wersja robocza", "Zaległość"). */
+/** Status pill (e.g. "Active", "Draft", "Overdue"). */
 export function StatusChip({ label, tone = 'neutral', icon }: StatusChipProps) {
   return <SoftChip label={label} tone={tone} icon={icon} size="small" />;
 }

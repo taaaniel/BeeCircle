@@ -1,0 +1,1 @@
+export { CompactNavLink } from './CompactNavLink';

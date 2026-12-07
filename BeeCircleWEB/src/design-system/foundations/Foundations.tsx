@@ -21,8 +21,9 @@ import {
 
 const colorLabels: Record<keyof ColorTokens, string> = {
   primary: 'Primary',
+  primaryHover: 'Primary Hover',
   onPrimary: 'On Primary',
-  secondary: 'Secondary',
+  icon: 'Icon',
   background: 'Background',
   surface: 'Surface',
   surfaceSecondary: 'Surface Secondary',
@@ -37,7 +38,7 @@ const colorLabels: Record<keyof ColorTokens, string> = {
 export function ColorPalette({ scheme }: { scheme: ColorSchemeName }) {
   const tokens = colors[scheme];
   return (
-    <SwatchGrid aria-label={`Paleta ${scheme}`}>
+    <SwatchGrid aria-label={`${scheme} palette`}>
       {(Object.keys(colorLabels) as (keyof ColorTokens)[]).map((key) => (
         <li key={key}>
           <Swatch color={tokens[key]} />
@@ -52,16 +53,16 @@ export function ColorPalette({ scheme }: { scheme: ColorSchemeName }) {
 }
 
 const typeSamples: Record<keyof typeof typeScale, string> = {
-  h1: 'Dzień dobry, Janie!',
-  h2: 'Szybkie działania',
-  h3: 'Najbliższe wydarzenia',
-  h4: 'Zebranie zarządu',
-  subtitle1: 'Jan Kowalski',
-  subtitle2: 'Członek koła',
-  body1: 'Witamy w BeeCircle – Twoim kole pszczelarskim.',
-  body2: 'Przypominamy o uregulowaniu składki za rok 2025.',
-  caption: '12 stycznia 2025 · Świetlica wiejska',
-  button: 'Dodaj członka',
+  h1: 'Good morning, John!',
+  h2: 'Quick actions',
+  h3: 'Upcoming events',
+  h4: 'Board meeting',
+  subtitle1: 'John Smith',
+  subtitle2: 'Circle member',
+  body1: 'Welcome to BeeCircle – your beekeeping circle.',
+  body2: 'A reminder to pay the 2025 membership fee.',
+  caption: '12 January 2025 · Village hall',
+  button: 'Add member',
 };
 
 export function TypographyScale() {

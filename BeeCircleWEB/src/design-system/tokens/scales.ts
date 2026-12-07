@@ -16,7 +16,7 @@ export const typeScale = {
   subtitle2: [14, 20, 600],
   body1: [16, 24, 400],
   body2: [14, 20, 400],
-  caption: [12, 16, 400],
+  caption: [12, 16, 500],
   button: [16, 24, 600],
 } as const satisfies Record<string, readonly [number, number, number]>;
 

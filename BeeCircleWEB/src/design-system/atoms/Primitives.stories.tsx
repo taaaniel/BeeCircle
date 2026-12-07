@@ -25,56 +25,56 @@ import preview from '#storybook/preview';
 function Primitives() {
   return (
     <Stack spacing={3}>
-      <Typography variant="h3">Przyciski</Typography>
+      <Typography variant="h3">Buttons</Typography>
       <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
-        <Button variant="contained">Główny przycisk</Button>
-        <Button variant="outlined">Dodatkowy przycisk</Button>
-        <Button>Tekstowy</Button>
+        <Button variant="contained">Primary button</Button>
+        <Button variant="outlined">Secondary button</Button>
+        <Button>Text</Button>
         <Button variant="contained" startIcon={<Add />}>
-          Dodaj członka
+          Add member
         </Button>
         <Button variant="contained" disabled>
-          Niedostępny
+          Unavailable
         </Button>
         <Button variant="contained" loading>
-          Zapisywanie
+          Saving
         </Button>
-        <Tooltip title="Powiadomienia">
-          <IconButton aria-label="Powiadomienia">
+        <Tooltip title="Notifications">
+          <IconButton aria-label="Notifications">
             <NotificationsOutlined />
           </IconButton>
         </Tooltip>
       </Stack>
       <Divider />
-      <Typography variant="h3">Pola formularza</Typography>
+      <Typography variant="h3">Form fields</Typography>
       <Stack spacing={2} sx={{ maxWidth: 420 }}>
-        <TextField label="Imię i nazwisko" defaultValue="Jan Kowalski" />
+        <TextField label="Full name" defaultValue="John Smith" />
         <TextField
-          label="E-mail"
+          label="Email"
           error
-          helperText="Podaj poprawny adres e-mail"
-          defaultValue="jan@"
+          helperText="Enter a valid email address"
+          defaultValue="john@"
         />
-        <TextField label="Notatka" multiline minRows={3} />
-        <TextField select label="Rola" defaultValue="member">
-          <MenuItem value="member">Członek</MenuItem>
-          <MenuItem value="treasurer">Skarbnik</MenuItem>
+        <TextField label="Note" multiline minRows={3} />
+        <TextField select label="Role" defaultValue="member">
+          <MenuItem value="member">Member</MenuItem>
+          <MenuItem value="treasurer">Treasurer</MenuItem>
         </TextField>
-        <TextField label="Nr członkowski" disabled defaultValue="00124" />
+        <TextField label="Member no." disabled defaultValue="00124" />
       </Stack>
       <Stack direction="row" spacing={2} useFlexGap sx={{ flexWrap: 'wrap' }}>
-        <FormControlLabel control={<Checkbox defaultChecked />} label="Zgoda na powiadomienia" />
-        <FormControlLabel control={<Radio checked />} label="Wszyscy członkowie" />
-        <FormControlLabel control={<Switch defaultChecked />} label="Tryb offline" />
+        <FormControlLabel control={<Checkbox defaultChecked />} label="Allow notifications" />
+        <FormControlLabel control={<Radio checked />} label="All members" />
+        <FormControlLabel control={<Switch defaultChecked />} label="Offline mode" />
       </Stack>
       <Divider />
-      <Typography variant="h3">Postęp i ładowanie</Typography>
-      <LinearProgress variant="determinate" value={64} aria-label="Opłacone składki" />
+      <Typography variant="h3">Progress and loading</Typography>
+      <LinearProgress variant="determinate" value={64} aria-label="Fees paid" />
       <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
-        <CircularProgress aria-label="Ładowanie" />
+        <CircularProgress aria-label="Loading" />
         <Skeleton variant="rounded" width={240} height={56} />
       </Stack>
-      <Link href="#">Zobacz wszystkie</Link>
+      <Link href="#">See all</Link>
     </Stack>
   );
 }

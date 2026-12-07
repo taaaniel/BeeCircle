@@ -18,8 +18,8 @@ const variant = (key: keyof typeof typeScale) => {
 };
 
 const palette = (c: ColorTokens): PaletteOptions => ({
-  primary: { main: c.primary, contrastText: c.onPrimary },
-  secondary: { main: c.secondary },
+  primary: { main: c.primary, dark: c.primaryHover, contrastText: c.onPrimary },
+  secondary: { main: c.icon },
   success: { main: c.success },
   error: { main: c.error },
   background: { default: c.background, paper: c.surface, secondary: c.surfaceSecondary },

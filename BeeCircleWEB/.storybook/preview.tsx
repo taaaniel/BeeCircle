@@ -2,6 +2,7 @@ import { definePreview } from '@storybook/react-vite';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import addonMsw from 'msw-storybook-addon';
+import { LocaleProvider } from '../src/design-system/i18n';
 import { BeeCircleThemeProvider } from '../src/design-system/theme';
 import * as mswStorybookAddon from 'msw-storybook-addon/preview';
 
@@ -21,19 +22,31 @@ export default definePreview({
   tags: ['autodocs'],
   globalTypes: {
     theme: {
-      description: 'Motyw BeeCircle',
+      description: 'BeeCircle theme',
       toolbar: {
-        title: 'Motyw',
+        title: 'Theme',
         icon: 'mirror',
         dynamicTitle: true,
         items: [
-          { value: 'light', title: 'Modern Honey (jasny)' },
-          { value: 'dark', title: 'Forest Premium (ciemny)' },
+          { value: 'light', title: 'Modern Honey (light)' },
+          { value: 'dark', title: 'Forest Premium (dark)' },
+        ],
+      },
+    },
+    locale: {
+      description: 'Language of built-in component strings',
+      toolbar: {
+        title: 'Language',
+        icon: 'globe',
+        dynamicTitle: true,
+        items: [
+          { value: 'en', title: 'English' },
+          { value: 'pl', title: 'Polski' },
         ],
       },
     },
   },
-  initialGlobals: { theme: 'light' },
+  initialGlobals: { theme: 'light', locale: 'en' },
   decorators: [
     // Toolbar theme drives the scheme; remount on change, no persistence between stories.
     (Story, { globals }) => {
@@ -44,6 +57,15 @@ export default definePreview({
         </BeeCircleThemeProvider>
       );
     },
+    // Toolbar locale (EN default, the app itself is Polish); remount on change like the theme.
+    (Story, { globals }) => {
+      const locale = globals.locale === 'pl' ? 'pl' : 'en';
+      return (
+        <LocaleProvider key={locale} locale={locale}>
+          <Story />
+        </LocaleProvider>
+      );
+    },
   ],
   parameters: {
     layout: 'padded',
@@ -51,10 +73,10 @@ export default definePreview({
     a11y: { test: 'error' },
     viewport: {
       options: {
-        mobile360: viewport('Telefon 360', 360, 780, 'mobile'),
-        mobile430: viewport('Telefon 430', 430, 932, 'mobile'),
-        tabletPortrait: viewport('Tablet pion 834', 834, 1194, 'tablet'),
-        tabletLandscape: viewport('Tablet poziom 1194', 1194, 834, 'tablet'),
+        mobile360: viewport('Phone 360', 360, 780, 'mobile'),
+        mobile430: viewport('Phone 430', 430, 932, 'mobile'),
+        tabletPortrait: viewport('Tablet portrait 834', 834, 1194, 'tablet'),
+        tabletLandscape: viewport('Tablet landscape 1194', 1194, 834, 'tablet'),
         laptop: viewport('Laptop 1280', 1280, 800, 'desktop'),
         desktop: viewport('Desktop 1440', 1440, 900, 'desktop'),
       },

@@ -4,7 +4,7 @@ import { CountBadge } from './CountBadge';
 const meta = preview.meta({
   title: 'Atoms/CountBadge',
   component: CountBadge,
-  args: { count: 3, label: 'nieprzeczytane wiadomości' },
+  args: { count: 3, label: 'unread messages' },
 });
 
 export const Default = meta.story({});

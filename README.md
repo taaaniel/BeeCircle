@@ -1,12 +1,26 @@
-# BeeCircle — Claude Code Starter Kit
-Pakiet do skopiowania do głównego katalogu repozytorium mobilnej aplikacji. Nie nadpisuj istniejących plików bez porównania. Folder `.claude` jest ukryty. Nie jest to gotowa aplikacja ani działający Storybook.
+# BeeCircle
 
-1. Rozpakuj ZIP i skopiuj zawartość katalogu (włącznie z `.claude`) do repozytorium BeeCircle. Jeśli istnieje CLAUDE.md, połącz reguły zamiast nadpisywać.
-2. W terminalu w katalogu repozytorium uruchom `claude --model sonnet`. Jeśli Claude Code już działał, uruchom nową sesję po dodaniu plików.
-3. Opcjonalnie skonfiguruj Figma MCP: `claude mcp add --transport http figma https://mcp.figma.com/mcp` (tylko gdy nie istnieje); autoryzuj w `/mcp`. Sprawdź `/agents` i dostępność `/beecircle-workflow`.
-4. Wklej START_PROMPT.md lub wywołaj `/beecircle-workflow`. Claude wykonuje pracę w Twoim repozytorium po udzieleniu wymaganych uprawnień.
-5. Kolejna sesja: wklej RESUME_PROMPT.md. Status i backlog pozostają w repozytorium, a nie tylko w rozmowie.
+Web-first MVP for beekeeping associations (beecircleapp.com). React + TypeScript (strict) + Vite + Material UI, with a component library documented in Storybook and a mock API (MSW) prepared for a future ASP.NET Core backend.
 
-Domyślnie Sonnet do implementacji i specjalistycznego review, Haiku do prostego QA. Agent Teams nie są włączone, ponieważ zużywają dodatkowe tokeny. Brak automatycznego zatwierdzania poleceń, brak hooków uruchamiających dodatkowe modele. Instrukcja projektu jest krótka, skille ładowane na żądanie, duże grafiki nie są automatycznie czytane. Nie ma gwarancji konkretnego zużycia tokenów. Uprawnienia i modele zależą od instalacji Claude Code. Read-only reviewer ma zakaz edycji w instrukcjach; nie jest to izolacja systemowa (Bash/MCP wymagają własnych uprawnień). W razie potrzeby skonfiguruj restrykcyjne permissions lokalnie.
+## Repository layout
+- `BeeCircleWEB/` — web app and design system (`src/design-system/{tokens,theme,foundations,atoms,molecules,organisms}`).
+- `docs/` — product scope (`PRODUCT.md`), architecture (`ARCHITECTURE.md`), AI workflow state (`docs/ai/STATUS.md`, `BACKLOG.md`, `DECISIONS.md`, `DESIGN_MAP.md`).
+- `design/references/` — fallback design screenshots; the source of truth is Figma: https://www.figma.com/design/Idr7ZNVvfadihMK3plcXk5
 
-Figma: https://www.figma.com/design/Idr7ZNVvfadihMK3plcXk5 — finalny design jest nadal opracowywany. `docs/ai/DESIGN_MAP.md` ma wyłącznie wstępne identyfikatory. Przykładowe dane, protokoły, płatności i wiadomości mają charakter demonstracyjny. Brak prawdziwej autoryzacji lub wysyłki do czasu oddzielnego etapu.
+## Getting started
+```sh
+cd BeeCircleWEB
+npm install
+npm run dev         # app on http://localhost:5173
+npm run storybook   # component library on http://localhost:6006
+```
+
+Checks: `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm test`, `npm run build`, `npm run build-storybook`, `npm run test:e2e`.
+
+## Conventions
+- Code, commits and technical docs in English; the product UI is Polish.
+- Design system first: tokens → MUI theme → atoms → molecules → organisms → templates → screens.
+- Demo data only: no real authentication, payments or message delivery in the MVP.
+
+## Working with Claude Code
+Start a session with `/beecircle-workflow`; progress is tracked in `docs/ai/STATUS.md` and `docs/ai/BACKLOG.md`.

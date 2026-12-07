@@ -3,8 +3,10 @@ export type ColorSchemeName = 'light' | 'dark';
 
 export interface ColorTokens {
   primary: string;
+  primaryHover: string;
   onPrimary: string;
-  secondary: string;
+  /** Figma `color/icon`: accent icons, focus ring (MUI secondary). */
+  icon: string;
   background: string;
   surface: string;
   surfaceSecondary: string;
@@ -15,12 +17,13 @@ export interface ColorTokens {
   error: string;
 }
 
-/** Light "Modern Honey" and Dark "Forest Premium" (provisional until Figma tokens are approved). */
+/** Light "Modern Honey" and Dark "Forest Premium" (Figma page 02, node 15:22690, verified 2026-12-07). */
 export const colors: Record<ColorSchemeName, ColorTokens> = {
   light: {
     primary: '#F5B82E',
+    primaryHover: '#E5A91E',
     onPrimary: '#30251C',
-    secondary: '#B97812',
+    icon: '#89520E',
     background: '#FFF9EE',
     surface: '#FFFFFF',
     surfaceSecondary: '#F7EBD4',
@@ -32,8 +35,9 @@ export const colors: Record<ColorSchemeName, ColorTokens> = {
   },
   dark: {
     primary: '#D4A437',
-    onPrimary: '#091D14',
-    secondary: '#E9CD89',
+    primaryHover: '#E4B84D',
+    onPrimary: '#252012',
+    icon: '#E9CD89',
     background: '#091D14',
     surface: '#17382A',
     surfaceSecondary: '#214536',
