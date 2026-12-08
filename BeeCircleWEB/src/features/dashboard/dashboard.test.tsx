@@ -83,7 +83,7 @@ describe('dashboard sections by permission', () => {
     ).toBe('600,00 zł');
     expect(within(treasurer).getByRole('link', { name: /Anna Nowak/ })).toHaveAttribute(
       'href',
-      '/czlonkowie/m-nektar-1',
+      '/members/m-nektar-1',
     );
     noRegion('Zarząd');
   });

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('president searches, opens and edits a member', async ({ page }) => {
-  await page.goto('/czlonkowie');
+  await page.goto('/members');
   await page.getByRole('button', { name: /Jan Kowalski/ }).click();
   await expect(page.getByRole('heading', { name: 'Wybierz koło' })).toBeVisible();
   await page.getByRole('button', { name: /„Nektar”/ }).click();
@@ -22,7 +22,7 @@ test('president searches, opens and edits a member', async ({ page }) => {
 });
 
 test('member without members.manage cannot add members', async ({ page }) => {
-  await page.goto('/czlonkowie');
+  await page.goto('/members');
   await page.getByRole('button', { name: /Maria Wiśniewska/ }).click();
   await expect(page.getByRole('heading', { name: 'Wybierz koło' })).toBeVisible();
   await page.getByRole('button', { name: /„Nektar”/ }).click();
@@ -30,6 +30,6 @@ test('member without members.manage cannot add members', async ({ page }) => {
   await expect(page.getByRole('link', { name: /Halina Kamińska/ })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Dodaj członka' })).toHaveCount(0);
 
-  await page.goto('/czlonkowie/nowy');
+  await page.goto('/members/new');
   await expect(page.getByRole('heading', { name: 'Brak dostępu' })).toBeVisible();
 });

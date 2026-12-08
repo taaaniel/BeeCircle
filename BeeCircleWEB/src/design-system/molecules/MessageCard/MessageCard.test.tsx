@@ -21,9 +21,9 @@ describe('MessageCard', () => {
   });
 
   it('does not announce read messages as unread', () => {
-    renderWithProviders(<MessageCard {...props} href="/wiadomosci/1" />);
+    renderWithProviders(<MessageCard {...props} href="/messages/1" />);
     const link = screen.getByRole('link', { name: /Zebranie członków/ });
     expect(link).not.toHaveAccessibleName(/Nieprzeczytana/);
-    expect(link).toHaveAttribute('href', '/wiadomosci/1');
+    expect(link).toHaveAttribute('href', '/messages/1');
   });
 });

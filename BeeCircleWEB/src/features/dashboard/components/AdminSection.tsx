@@ -37,7 +37,7 @@ export function AdminSection({ data }: { data: AdminSummaryDto }) {
           <QuickActionCard
             icon={<AdminPanelSettingsOutlined />}
             label={t.routes.roles}
-            onClick={() => void navigate('/role')}
+            onClick={() => void navigate('/roles')}
           />
         )}
       </Grid>

@@ -15,7 +15,7 @@ describe('NavigationItem', () => {
       <NavigationItem
         icon={<HomeOutlined />}
         label="Wiadomości"
-        href="/wiadomosci"
+        href="/messages"
         badge={{ count: 2, label: 'nowe' }}
       />,
     );

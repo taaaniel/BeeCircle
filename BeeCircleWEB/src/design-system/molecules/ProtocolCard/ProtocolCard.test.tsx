@@ -23,10 +23,10 @@ describe('ProtocolCard', () => {
   });
 
   it('is a link when href is given', () => {
-    renderWithProviders(<ProtocolCard {...props} href="/protokoly/12" />);
+    renderWithProviders(<ProtocolCard {...props} href="/protocols/12" />);
     expect(screen.getByRole('link', { name: /Protokół nr 12\/2026/ })).toHaveAttribute(
       'href',
-      '/protokoly/12',
+      '/protocols/12',
     );
   });
 

@@ -11,12 +11,12 @@ describe('ChronicleCard', () => {
         date="2026-12-12"
         excerpt="Relacja ze spotkania."
         cover={{ src: '/okladka.jpg', alt: 'Członkowie koła przy pasiece' }}
-        href="/kronika/1"
+        href="/chronicle/1"
       />,
     );
     expect(screen.getByRole('link', { name: /Podsumowanie sezonu/ })).toHaveAttribute(
       'href',
-      '/kronika/1',
+      '/chronicle/1',
     );
     expect(screen.getByRole('img', { name: 'Członkowie koła przy pasiece' })).toBeInTheDocument();
     expect(screen.getByText('12 grudnia 2026')).toBeInTheDocument();

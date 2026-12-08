@@ -13,7 +13,7 @@ const items: NavItem[] = [
     id: 'messages',
     label: 'Wiadomości',
     icon: <MailOutlined />,
-    href: '/wiadomosci',
+    href: '/messages',
     badgeCount: 3,
   },
 ];

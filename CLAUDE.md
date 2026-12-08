@@ -1,5 +1,5 @@
 # BeeCircle | Web First MVP
-React + TypeScript (strict) + Vite + Material UI web app in `BeeCircleWEB/`. Polish UI; English code, commits and tech docs; talk to the user in Polish (short reports, max 8 lines). Domain: beecircleapp.com.
+React + TypeScript (strict) + Vite + Material UI web app in `BeeCircleWEB/`. Polish UI; English code, URLs/routes, commits and tech docs; talk to the user in Polish (short reports, max 8 lines). Domain: beecircleapp.com.
 
 **Start every session with `docs/ai/STATUS.md`**, then the relevant `docs/ai/BACKLOG.md` row. Do not redo DONE tasks without regression, dependency change or explicit request. Details live in docs, not here: `docs/PRODUCT.md` (scope), `docs/ARCHITECTURE.md` (stack, boundaries), `docs/ai/DECISIONS.md`.
 

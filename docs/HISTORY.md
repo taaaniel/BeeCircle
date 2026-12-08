@@ -37,6 +37,8 @@ BeeCircle is a web-first MVP (React + TypeScript + Vite + Material UI) for beeke
 - Demo data: Maria Wiśniewska is treasurer in "Nektar" and secretary in "Lipowy Miód", which shows the multi-association rule in practice.
 - Work was done by two implementation agents, then verified in the main session: typecheck, lint, format, 352 unit tests, build, 18 e2e tests. Visual QA against Figma still pending.
 - Commit f62f210.
+- Owner rule: URL paths in English only (`/members`, `/settings`, `/login`…), UI text stays translated (D026).
+- README got English screenshots of the app (`npm run screenshots` regenerates them); prompt files RESUME_PROMPT.md and START_PROMPT.md removed — the repo keeps only what the project needs.
 
 ## Open questions (owner decisions pending)
 - Approve the role→permission map, member statuses/archive rules (D024) and dashboard sections (D025); mobile bottom nav "More" item for >5 modules; audit committee access to fees.

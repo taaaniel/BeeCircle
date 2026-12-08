@@ -41,7 +41,7 @@ const navLabels = () =>
 
 describe('routing and permissions', () => {
   it('redirects to login and returns to the requested page after demo login', async () => {
-    const user = renderApp('/protokoly');
+    const user = renderApp('/protocols');
     expect(await screen.findByRole('heading', { name: 'Zaloguj się' })).toBeInTheDocument();
     expect(screen.getAllByText(/Tryb demonstracyjny/).length).toBeGreaterThan(0);
 
@@ -68,7 +68,7 @@ describe('routing and permissions', () => {
   });
 
   it('shows the Forbidden page for a route without permission', async () => {
-    const user = renderApp('/role');
+    const user = renderApp('/roles');
     await loginAs(user, 'Anna Nowak');
     expect(await screen.findByRole('heading', { name: 'Brak dostępu' })).toBeInTheDocument();
   });
@@ -86,7 +86,7 @@ describe('routing and permissions', () => {
   });
 
   it('asks a multi-association user to pick one; switching changes permissions', async () => {
-    const user = renderApp('/czlonkowie');
+    const user = renderApp('/members');
     await loginAs(user, 'Jan Kowalski');
     expect(await screen.findByRole('heading', { name: 'Wybierz koło' })).toBeInTheDocument();
 
@@ -118,7 +118,7 @@ describe('routing and permissions', () => {
 
 describe('settings and language', () => {
   it('lets a plain member switch the language; association settings stay hidden', async () => {
-    const user = renderApp('/ustawienia');
+    const user = renderApp('/settings');
     await loginAs(user, 'Anna Nowak');
     expect(await screen.findByRole('heading', { name: 'Ustawienia' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Ustawienia koła' })).not.toBeInTheDocument();
@@ -139,7 +139,7 @@ describe('settings and language', () => {
   });
 
   it('shows association settings to a user with settings.association', async () => {
-    const user = renderApp('/ustawienia');
+    const user = renderApp('/settings');
     await loginAs(user, 'Jan Kowalski');
     await user.click(await screen.findByRole('button', { name: /„Nektar”/ }));
     expect(await screen.findByRole('heading', { name: 'Ustawienia koła' })).toBeInTheDocument();

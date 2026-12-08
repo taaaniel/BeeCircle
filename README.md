@@ -2,6 +2,19 @@
 
 Web-first MVP for beekeeping associations (beecircleapp.com). React + TypeScript (strict) + Vite + Material UI, with a component library documented in Storybook and a mock API (MSW) prepared for a future ASP.NET Core backend.
 
+## Screenshots
+The web app in English (one of 11 UI languages), on the mock API with demo data. Designs come from the [Figma file](https://www.figma.com/design/Idr7ZNVvfadihMK3plcXk5); regenerate these images with `npm run screenshots` in `BeeCircleWEB/`.
+
+| Dashboard (board member, desktop) | Members register |
+| --- | --- |
+| ![Dashboard](docs/screenshots/dashboard-board.png) | ![Members](docs/screenshots/members-list.png) |
+| **Member details** | **Add member form** |
+| ![Member details](docs/screenshots/member-details.png) | ![Member form](docs/screenshots/member-form.png) |
+
+| Demo sign-in | Treasurer dashboard (mobile) | Members (mobile, dark theme) |
+| --- | --- | --- |
+| ![Sign in](docs/screenshots/login.png) | ![Treasurer dashboard](docs/screenshots/dashboard-treasurer-mobile.png) | ![Members dark](docs/screenshots/members-mobile-dark.png) |
+
 ## Repository layout
 - `BeeCircleWEB/` — web app and design system (`src/design-system/{tokens,theme,foundations,atoms,molecules,organisms}`).
 - `docs/HISTORY.md` — narrative history of the work (paste into a new AI session as context).

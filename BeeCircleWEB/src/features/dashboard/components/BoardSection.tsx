@@ -56,7 +56,7 @@ export function BoardSection({ data }: { data: BoardSummaryDto }) {
           <QuickActionCard
             icon={<SendOutlined />}
             label={d.sendMessage}
-            onClick={() => void navigate('/wiadomosci')}
+            onClick={() => void navigate('/messages')}
           />
         )}
       </Grid>

@@ -45,7 +45,7 @@ const pageTitle = (name: string) => screen.findByRole('heading', { name, level: 
 
 describe('members list', () => {
   it('renders the first page and paginates', async () => {
-    const user = renderAs('user-board', '/czlonkowie');
+    const user = renderAs('user-board', '/members');
     expect(await rows()).toHaveLength(10);
     expect(screen.getByText('Liczba osób: 25')).toBeInTheDocument();
     expect(
@@ -58,13 +58,13 @@ describe('members list', () => {
   });
 
   it('searches (debounced) and filters by status', async () => {
-    const user = renderAs('user-board', '/czlonkowie');
+    const user = renderAs('user-board', '/members');
     await rows();
     await user.type(screen.getByRole('searchbox', { name: 'Szukaj członków' }), 'kowal');
     await waitFor(async () => expect(await rows()).toHaveLength(1));
     expect(screen.getByRole('link', { name: /Jan Kowalski/ })).toHaveAttribute(
       'href',
-      '/czlonkowie/m-nektar-2',
+      '/members/m-nektar-2',
     );
 
     await user.click(screen.getByRole('button', { name: 'Wyczyść wyszukiwanie' }));
@@ -73,7 +73,7 @@ describe('members list', () => {
   });
 
   it('shows "no results" with clear filters, and the empty register', async () => {
-    const user = renderAs('user-board', '/czlonkowie?q=zzz');
+    const user = renderAs('user-board', '/members?q=zzz');
     expect(await screen.findByText('Nie znaleziono członków')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Wyczyść filtry' }));
     expect(await rows()).toHaveLength(10);
@@ -93,13 +93,13 @@ describe('members list', () => {
         HttpResponse.json({ items: [], page: 1, pageSize: 10, totalCount: 0 }),
       ),
     );
-    renderAs('user-board', '/czlonkowie');
+    renderAs('user-board', '/members');
     expect(await screen.findByText('Brak członków')).toBeInTheDocument();
   });
 
   it('shows an error with retry', async () => {
     server.use(http.get(membersUrl, () => problem(500), { once: true }));
-    const user = renderAs('user-board', '/czlonkowie');
+    const user = renderAs('user-board', '/members');
     expect(await screen.findByRole('alert')).toHaveTextContent('Nie udało się wczytać danych');
     await user.click(screen.getByRole('button', { name: 'Spróbuj ponownie' }));
     expect(await rows()).toHaveLength(10);
@@ -108,7 +108,7 @@ describe('members list', () => {
 
 describe('members permissions and association scope', () => {
   it('a reader without members.manage sees no add, edit or archive', async () => {
-    const user = renderAs('user-treasurer', '/czlonkowie');
+    const user = renderAs('user-treasurer', '/members');
     await rows();
     expect(screen.queryByRole('link', { name: 'Dodaj członka' })).not.toBeInTheDocument();
 
@@ -119,12 +119,12 @@ describe('members permissions and association scope', () => {
   });
 
   it('a reader gets the Forbidden page on create and edit routes', async () => {
-    renderAs('user-treasurer', '/czlonkowie/m-nektar-1/edycja');
+    renderAs('user-treasurer', '/members/m-nektar-1/edit');
     expect(await screen.findByRole('heading', { name: 'Brak dostępu' })).toBeInTheDocument();
   });
 
   it('switching association shows the other register and permissions', async () => {
-    const user = renderAs('user-treasurer', '/czlonkowie');
+    const user = renderAs('user-treasurer', '/members');
     await rows();
     expect(screen.getByText('Liczba osób: 25')).toBeInTheDocument();
 
@@ -136,14 +136,14 @@ describe('members permissions and association scope', () => {
   });
 
   it("another association's member id shows not found", async () => {
-    renderAs('user-treasurer', '/czlonkowie/m-nektar-1', LIPOWY);
+    renderAs('user-treasurer', '/members/m-nektar-1', LIPOWY);
     expect(await screen.findByText('Nie znaleziono członka')).toBeInTheDocument();
   });
 });
 
 describe('member details, create, edit and archive', () => {
   it('shows details with a localized date and the no-account notice', async () => {
-    renderAs('user-board', '/czlonkowie/m-nektar-5');
+    renderAs('user-board', '/members/m-nektar-5');
     expect(await pageTitle('Stanisław Wójcik')).toBeInTheDocument();
     expect(screen.getByText('3 kwietnia 1987')).toBeInTheDocument();
     expect(screen.getByText('N-005')).toBeInTheDocument();
@@ -152,7 +152,7 @@ describe('member details, create, edit and archive', () => {
   });
 
   it('validates on the client, maps server 400 and 409 duplicate, then creates', async () => {
-    const user = renderAs('user-board', '/czlonkowie/nowy');
+    const user = renderAs('user-board', '/members/new');
     expect(await pageTitle('Nowy członek')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Zapisz' }));
     expect(await screen.findAllByText('To pole trzeba wypełnić.')).toHaveLength(4);
@@ -193,7 +193,7 @@ describe('member details, create, edit and archive', () => {
   });
 
   it('edits a member and reports a version conflict', async () => {
-    const user = renderAs('user-board', '/czlonkowie/m-nektar-1/edycja');
+    const user = renderAs('user-board', '/members/m-nektar-1/edit');
     const phone = await screen.findByLabelText('Telefon');
     await user.clear(phone);
     await user.type(phone, '+48 500 600 700');
@@ -212,7 +212,7 @@ describe('member details, create, edit and archive', () => {
   });
 
   it('archives after confirmation; archived member is read-only', async () => {
-    const user = renderAs('user-board', '/czlonkowie/m-nektar-4');
+    const user = renderAs('user-board', '/members/m-nektar-4');
     expect(await pageTitle('Piotr Zieliński')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Archiwizuj' }));
     const dialog = await screen.findByRole('dialog', { name: 'Przenieść członka do archiwum?' });

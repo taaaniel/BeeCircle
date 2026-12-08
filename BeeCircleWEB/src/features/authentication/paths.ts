@@ -1,5 +1,5 @@
-export const LOGIN_PATH = '/logowanie';
-export const SELECT_ASSOCIATION_PATH = '/wybor-kola';
+export const LOGIN_PATH = '/login';
+export const SELECT_ASSOCIATION_PATH = '/select-association';
 
 /** Return path stored by route guards in `location.state.from`; only same-app paths. */
 export function getReturnPath(state: unknown): string {

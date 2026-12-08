@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('app loads, signs in and switches theme', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveURL(/\/logowanie$/);
+  await expect(page).toHaveURL(/\/login$/);
   await page.getByRole('button', { name: /Anna Nowak/ }).click();
   await expect(page.getByRole('heading', { name: 'Pulpit' })).toBeVisible();
   await page.getByRole('button', { name: /Menu użytkownika/ }).click();
@@ -11,7 +11,7 @@ test('app loads, signs in and switches theme', async ({ page }) => {
 });
 
 test('no horizontal scroll', async ({ page }) => {
-  await page.goto('/logowanie');
+  await page.goto('/login');
   await expect(page.getByRole('heading', { name: 'Zaloguj się' })).toBeVisible();
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth > window.innerWidth,

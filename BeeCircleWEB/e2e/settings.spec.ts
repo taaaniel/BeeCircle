@@ -5,7 +5,7 @@ test('member switches the language to English; it survives a reload', async ({ p
   await page.getByRole('button', { name: /Anna Nowak/ }).click();
   await expect(page.getByRole('heading', { name: 'Pulpit' })).toBeVisible();
 
-  await page.goto('/ustawienia');
+  await page.goto('/settings');
   await page.getByRole('radiogroup', { name: 'Język' }).getByText('English').click();
 
   const nav = page.getByRole('navigation', { name: 'Main menu' });

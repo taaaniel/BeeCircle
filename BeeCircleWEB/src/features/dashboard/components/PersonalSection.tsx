@@ -27,15 +27,15 @@ interface ModuleLink {
 
 /** Modules offered as quick actions (shown only with their read permission). */
 const MODULES: readonly ModuleLink[] = [
-  { id: 'messages', path: '/wiadomosci', permission: 'messages.read', icon: <MailOutlined /> },
-  { id: 'events', path: '/wydarzenia', permission: 'events.read', icon: <EventOutlined /> },
+  { id: 'messages', path: '/messages', permission: 'messages.read', icon: <MailOutlined /> },
+  { id: 'events', path: '/events', permission: 'events.read', icon: <EventOutlined /> },
   {
     id: 'payments',
-    path: '/skladki',
+    path: '/payments',
     permission: 'payments.readOwn',
     icon: <PaymentsOutlined />,
   },
-  { id: 'documents', path: '/dokumenty', permission: 'documents.read', icon: <FolderOutlined /> },
+  { id: 'documents', path: '/documents', permission: 'documents.read', icon: <FolderOutlined /> },
 ];
 
 interface PersonalSectionProps {
@@ -117,7 +117,7 @@ export function PersonalSection({ data, userName, associationName }: PersonalSec
                       preview={message.preview}
                       sentAt={message.sentAt}
                       unread={message.unread}
-                      href="/wiadomosci"
+                      href="/messages"
                     />
                   </li>
                 ))}

@@ -16,7 +16,7 @@ test('member signs in and sees permitted navigation only', async ({ page }) => {
   );
   expect(overflow).toBe(false);
 
-  await page.goto('/role');
+  await page.goto('/roles');
   await expect(page.getByRole('heading', { name: 'Brak dostępu' })).toBeVisible();
 });
 
