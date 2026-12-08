@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDate, formatFileSize } from './format';
+import { formatDate, formatFileSize, formatMoney } from './format';
 
 const longDate = { day: 'numeric', month: 'long', year: 'numeric' } as const;
 
@@ -24,5 +24,12 @@ describe('formatFileSize', () => {
     expect(formatFileSize(512, 'pl')).toBe('512 B');
     expect(formatFileSize(1258291, 'pl')).toBe('1,2 MB');
     expect(formatFileSize(1258291, 'en')).toBe('1.2 MB');
+  });
+});
+
+describe('formatMoney', () => {
+  it('formats grosz as PLN in the locale', () => {
+    expect(formatMoney(60000, 'pl').replace(/\s/g, ' ')).toBe('600,00 zł');
+    expect(formatMoney(15050, 'en').replace(/\s/g, ' ')).toBe('PLN 150.50');
   });
 });

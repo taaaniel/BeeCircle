@@ -11,8 +11,17 @@ import SettingsOutlined from '@mui/icons-material/SettingsOutlined';
 import SummarizeOutlined from '@mui/icons-material/SummarizeOutlined';
 import type { ReactElement } from 'react';
 import type { NavItem } from '../../design-system/organisms';
+import {
+  MemberCreatePage,
+  MemberDetailsPage,
+  MemberEditPage,
+  MEMBERS_PATH,
+  MembersListPage,
+} from '../../features/members';
 import type { AppMessages } from '../../shared/i18n';
 import type { Permission } from '../../shared/permissions';
+import { DashboardPage } from '../../features/dashboard';
+import { SettingsPage } from '../pages/SettingsPage';
 
 /** Route ids double as dictionary keys (`t.routes`), so labels are translated. */
 export type RouteId = keyof AppMessages['routes'];
@@ -23,6 +32,17 @@ export interface AppRoute {
   icon: ReactElement;
   /** Required permission; omitted = any signed-in user with a selected association. */
   permission?: Permission;
+  /** Page of the module; omitted = placeholder. */
+  element?: ReactElement;
+  /** Nested pages (relative paths); guarded by the parent permission and their own. */
+  children?: readonly NestedRoute[];
+}
+
+export interface NestedRoute {
+  path: string;
+  element: ReactElement;
+  /** Extra permission on top of the parent's. */
+  permission?: Permission;
 }
 
 /**
@@ -30,7 +50,7 @@ export interface AppRoute {
  * bottom bar shows the first 5 permitted items).
  */
 export const appRoutes: readonly AppRoute[] = [
-  { id: 'dashboard', path: '/', icon: <HomeOutlined /> },
+  { id: 'dashboard', path: '/', icon: <HomeOutlined />, element: <DashboardPage /> },
   {
     id: 'messages',
     path: '/wiadomosci',
@@ -45,9 +65,15 @@ export const appRoutes: readonly AppRoute[] = [
   },
   {
     id: 'members',
-    path: '/czlonkowie',
+    path: MEMBERS_PATH,
     icon: <GroupOutlined />,
     permission: 'members.read',
+    element: <MembersListPage />,
+    children: [
+      { path: 'nowy', permission: 'members.manage', element: <MemberCreatePage /> },
+      { path: ':memberId', element: <MemberDetailsPage /> },
+      { path: ':memberId/edycja', permission: 'members.manage', element: <MemberEditPage /> },
+    ],
   },
   {
     id: 'payments',
@@ -89,6 +115,7 @@ export const appRoutes: readonly AppRoute[] = [
     id: 'settings',
     path: '/ustawienia',
     icon: <SettingsOutlined />,
+    element: <SettingsPage />,
   },
 ];
 

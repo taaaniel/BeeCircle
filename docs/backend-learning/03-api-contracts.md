@@ -80,8 +80,45 @@ List item:
 Detail adds: `email`, `phone`, `address`, `beeColonyCount`, `notes`, `version`.
 Create/update body: `firstName`*, `lastName`*, `membershipNumber`*, `joinedOn`*, `email`,
 `phone`, `address`, `beeColonyCount` (≥ 0), (`version` on PUT).
-Errors: `400` validation, `409` duplicate `membershipNumber` or version mismatch.
-No DELETE (no hard delete). Archive sets `status: "former"` and `leftOn`.
+Statuses: `active`, `pending`, `suspended`, `archived` (same union as the frontend badge).
+Archive body: `{ "version": 3 }`.
+Errors: `400` validation, `409` duplicate `membershipNumber` (add `errors.membershipNumber` so the
+form can mark the field) or version mismatch / archived member (no `errors`).
+No DELETE (no hard delete). Archive sets `status: "archived"` and `leftOn`.
+
+## Dashboard (PROPOSED)
+
+| Method | Endpoint | Permission | Success |
+|---|---|---|---|
+| GET | `/api/associations/{aid}/dashboard` | authenticated member of `{aid}` | 200 |
+
+One summary for the start page. The server builds each section only when the session has its
+permissions **in `{aid}`** and returns `null` otherwise (never trust the client to hide data):
+
+| Section | Present when | Content |
+|---|---|---|
+| `personal` | always | `membership` (own register entry or `null`), `ownFee` (`payments.readOwn`), `upcomingEvents` (`events.read`, max 3), `latestMessages` (`messages.read`, max 3) |
+| `board` | `members.manage` or `protocols.approve` or `messages.send` | `activeMembers`, `pendingMembers` (`null` without `members.read`), `protocolsAwaitingApproval` (`null` without `protocols.approve`) |
+| `treasurer` | `payments.manage` | `year`, `paidCount`, `unpaidCount`, `amountDueGrosz`, `unpaidMembers` (max 5) |
+| `admin` | `admin.access` or `roles.manage` | `usersCount`, `associationsCount` |
+
+```json
+{
+  "personal": {
+    "membership": { "membershipNumber": "N-001", "status": "active", "validUntil": "2026-12-31" },
+    "ownFee": { "year": 2026, "amountGrosz": 15000, "paid": false, "dueOn": "2026-03-31" },
+    "upcomingEvents": [{ "id": "e-1", "title": "Zebranie zarządu", "startsAt": "2026-12-13T17:00:00Z", "location": "Świetlica" }],
+    "latestMessages": [{ "id": "msg-1", "sender": "Zarząd koła", "subject": "Plan zebrania", "preview": "…", "sentAt": "2026-12-08T08:00:00Z", "unread": true }]
+  },
+  "board": null,
+  "treasurer": { "year": 2026, "paidCount": 14, "unpaidCount": 4, "amountDueGrosz": 60000,
+    "unpaidMembers": [{ "memberId": "m-1", "name": "Anna Nowak", "membershipNumber": "N-001", "amountDueGrosz": 15000 }] },
+  "admin": null
+}
+```
+Money is integer grosz (the client formats PLN per locale). Member counts must come from the same
+register as `/members` (active / pending statuses). Errors: `401` no session, `404` user not in
+`{aid}` (no `403`: a member always gets at least `personal`).
 
 ## Roles (PROPOSED)
 

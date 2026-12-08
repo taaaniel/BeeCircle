@@ -50,8 +50,8 @@ the backend. A missing filter is a data leak, not a bug you can fix later.
 - The session's `user` (`{ id, name }`) is the **account**, not the member.
 
 ### Membership
-Connects a Member to an Association: `MembershipNumber`, `Status` (`active`, `suspended`,
-`former`), `JoinedOn`, `LeftOn`, `IsHonorary`. Honorary status is **not** a permission.
+Connects a Member to an Association: `MembershipNumber`, `Status` (`active`, `pending`, `suspended`,
+`archived`), `JoinedOn`, `LeftOn`, `IsHonorary`. Honorary status is **not** a permission.
 
 **(decide)** Recommended: Member is a person record and can have memberships in several
 associations (fixture user "Jan Kowalski" belongs to two). The simpler alternative is one member
@@ -198,7 +198,7 @@ makes filtering trivial and avoids joins just to check tenancy.
 |---|---|---|
 | I1 | Every association-owned row has a non-null `AssociationId` and is only read/written within that association | DB `NOT NULL` + query filter + authorization |
 | I2 | `MembershipNumber` is unique within an association | unique index (AssociationId, MembershipNumber) |
-| I3 | A member is never hard-deleted. Archiving sets status `former` | no DELETE endpoint |
+| I3 | A member is never hard-deleted. Archiving sets status `archived` | no DELETE endpoint |
 | I4 | One UserAccount links to at most one Member | unique index on `Member.UserAccountId` (nullable) |
 | I5 | No roles in an association → no permissions there | effective permission calculation |
 | I6 | Preset roles cannot be edited or deleted; custom roles only use known permission keys | validation |

@@ -91,7 +91,9 @@ describe('routing and permissions', () => {
     expect(await screen.findByRole('heading', { name: 'Wybierz koło' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /„Nektar”.*Prezes/ }));
-    expect(await screen.findByRole('heading', { name: 'Członkowie' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Członkowie', level: 1 }),
+    ).toBeInTheDocument();
     expect(navLabels()).toContain('Członkowie');
 
     await user.click(screen.getByRole('combobox', { name: 'Koło' }));

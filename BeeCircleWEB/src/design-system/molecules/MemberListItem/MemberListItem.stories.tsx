@@ -22,4 +22,7 @@ export const WithAction = meta.story({
 export const Pending = meta.story({
   args: { name: 'Anna Brown', role: 'Member', status: 'pending' },
 });
+export const WithDescription = meta.story({
+  args: { role: undefined, description: 'No. N-014 · No app account' },
+});
 export const Dark = meta.story({ globals: { theme: 'dark' } });

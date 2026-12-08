@@ -10,7 +10,7 @@
 | członkostwo | `Membership` | Member ↔ association: number, status, joined |
 | numer członkowski | `membershipNumber` | Unique within an association |
 | data przystąpienia | `joinedOn` | `DateOnly` |
-| status członkowski (aktywny, zawieszony, były) | `status`: `active`, `suspended`, `former` | Archive = `former`, never delete |
+| status członkowski (aktywny, oczekujący, zawieszony, zarchiwizowany) | `status`: `active`, `pending`, `suspended`, `archived` | Archive = `archived`, never delete |
 | członek honorowy | `isHonorary` | Not a permission |
 | liczba rodzin pszczelich | `beeColonyCount` | |
 | zarząd | board | Informal group of roles, not an entity |

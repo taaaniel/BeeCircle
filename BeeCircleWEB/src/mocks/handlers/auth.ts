@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { API_BASE_URL } from '../../shared/api';
+import { getEffectivePermissions } from '../../shared/permissions';
 import { ASSOCIATIONS, DEMO_USERS, type DemoUserFixture } from '../fixtures/auth';
 import { problem, withSimulation } from '../utils';
 
@@ -20,7 +21,26 @@ function toSession(user: DemoUserFixture) {
   };
 }
 
-const currentUser = () => DEMO_USERS.find((u) => u.id === sessionStorage.getItem(MOCK_SESSION_KEY));
+/** Signed-in demo user of the simulated session cookie. */
+export const currentUser = () =>
+  DEMO_USERS.find((u) => u.id === sessionStorage.getItem(MOCK_SESSION_KEY));
+
+/**
+ * Like the proposed backend: 401 without session, 404 when the user is not in the association
+ * (do not reveal it exists); otherwise the user and their permissions in THAT association.
+ */
+export function associationAccess(aid: string) {
+  const user = currentUser();
+  if (!user) return { denied: problem(401) } as const;
+  const membership = user.memberships.find((m) => m.associationId === aid);
+  if (!membership)
+    return { denied: problem(404, { detail: 'Association was not found.' }) } as const;
+  return {
+    denied: undefined,
+    user,
+    permissions: getEffectivePermissions(membership.roles),
+  } as const;
+}
 
 export const authHandlers = [
   http.get(

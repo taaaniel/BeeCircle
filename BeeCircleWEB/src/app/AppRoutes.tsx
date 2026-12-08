@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import {
   DemoLoginPage,
   LOGIN_PATH,
@@ -6,9 +6,7 @@ import {
   SelectAssociationPage,
 } from '../features/authentication';
 import { AppShell } from './layout/AppShell';
-import { DashboardPage } from './pages/DashboardPage';
 import { ModulePlaceholderPage } from './pages/ModulePlaceholderPage';
-import { SettingsPage } from './pages/SettingsPage';
 import { appRoutes } from './routes/appRoutes';
 import { RequireAssociation, RequirePermission, RequireSession } from './routes/guards';
 
@@ -27,16 +25,26 @@ export function AppRoutes() {
                 path={route.path}
                 element={
                   <RequirePermission permission={route.permission}>
-                    {route.id === 'dashboard' ? (
-                      <DashboardPage />
-                    ) : route.id === 'settings' ? (
-                      <SettingsPage />
-                    ) : (
-                      <ModulePlaceholderPage routeId={route.id} />
-                    )}
+                    <Outlet />
                   </RequirePermission>
                 }
-              />
+              >
+                <Route
+                  index
+                  element={route.element ?? <ModulePlaceholderPage routeId={route.id} />}
+                />
+                {route.children?.map((child) => (
+                  <Route
+                    key={child.path}
+                    path={child.path}
+                    element={
+                      <RequirePermission permission={child.permission}>
+                        {child.element}
+                      </RequirePermission>
+                    }
+                  />
+                ))}
+              </Route>
             ))}
           </Route>
         </Route>

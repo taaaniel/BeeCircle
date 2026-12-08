@@ -1,9 +1,9 @@
 # Current state (resume checkpoint — read first)
-Phase: 4 — Storybook & component library (Web First, D006)
-Current task: — (next: WEB-014 Dashboard / WEB-015 Members; WEB-013 docs also ready)
-Last completed: WEB-I18N-APP (11 languages, flags, settings), WEB-013 (backend learning docs), header module icon, WEB-012
-Next ready: WEB-014, WEB-015, WEB-022 (dep 012); WEB-013. Open: role→permission map approval; mobile bottom nav lacks 'Więcej' (>5 items); audit committee has no payments overview permission.
-Blockers: none. Figma MCP connected (D016). Tokens reconciled with Figma 02. Molecule Figma discrepancies listed in DESIGN_MAP (design QA pending).
-App: BeeCircleWEB/. Key: src/design-system/{tokens,theme,foundations}, .storybook/preview.tsx, src/test/{setup.ts,render.tsx}.
-Validation (2026-12-07, after WEB-I18N-APP): typecheck, lint, format:check, test 320/320 (76 files), build, build-storybook, test:e2e 10/10. Uncommitted since 4ef29b8 (commit needs user approval).
-Git: main → origin (4ef29b8 pushed). UNCOMMITTED: WEB-009/011/012/013, header icon, I18N-APP — commit needs explicit user approval.
+Phase: 5 — Web MVP modules (Web First, D006)
+Current task: — (next: WEB-016 Roles & permissions, then messages/protocols/chronicle)
+Last completed: WEB-014 role-based dashboard, WEB-015 members (2026-12-08)
+Next ready: WEB-016 (dep 015), WEB-022 (dep 012); WEB-010 design QA. Open: approve role→permission map and D024/D025; mobile bottom nav lacks 'Więcej' (>5 items); audit committee has no payments overview permission.
+Blockers: none. Visual QA of members/dashboard vs Figma BLOCKED (not done yet, compared only to design/references).
+App: BeeCircleWEB/. Key: src/features/{authentication,members,dashboard}, src/mocks/{fixtures,handlers,repositories}, src/app/routes/appRoutes.tsx.
+Validation (2026-12-08, after WEB-014/015): typecheck, lint, format:check, test 352/352 (80 files), build, test:e2e 18/18.
+Git: main → origin (55fe9f5 pushed); WEB-014/015 committed locally on 2026-12-08, push needs explicit user approval.

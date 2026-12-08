@@ -32,8 +32,11 @@ export const DEMO_USERS: DemoUserFixture[] = [
   {
     id: 'user-treasurer',
     name: 'Maria Wiśniewska',
-    description: 'Skarbniczka koła „Nektar”',
-    memberships: [{ associationId: ASSOCIATIONS.nektar.id, roles: ['member', 'treasurer'] }],
+    description: 'Skarbniczka w „Nektarze”, sekretarz w „Lipowym Miodzie”',
+    memberships: [
+      { associationId: ASSOCIATIONS.nektar.id, roles: ['member', 'treasurer'] },
+      { associationId: ASSOCIATIONS.lipowy.id, roles: ['member', 'secretary'] },
+    ],
   },
   {
     id: 'user-admin',

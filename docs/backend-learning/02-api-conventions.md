@@ -90,7 +90,7 @@ Docs: <https://learn.microsoft.com/aspnet/core/fundamentals/error-handling-api>
 ## Pagination, filtering, sorting
 
 Query parameters (the frontend `apiClient` serializes arrays as repeated keys,
-`?status=active&status=former`, which ASP.NET Core binds to `string[]`):
+`?status=active&status=archived`, which ASP.NET Core binds to `string[]`):
 
 | Param | Example | Notes |
 |---|---|---|

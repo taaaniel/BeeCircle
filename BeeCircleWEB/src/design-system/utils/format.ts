@@ -21,3 +21,10 @@ export function formatFileSize(bytes: number, locale: Locale): string {
     maximumFractionDigits: 1,
   }).format(bytes / 1024 ** exponent);
 }
+
+/** Formats integer grosz as PLN, e.g. 60000 → "600,00 zł" (pl) / "PLN 600.00" (en). */
+export function formatMoney(grosz: number, locale: Locale): string {
+  return new Intl.NumberFormat(intlLocales[locale], { style: 'currency', currency: 'PLN' }).format(
+    grosz / 100,
+  );
+}
