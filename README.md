@@ -25,8 +25,8 @@ The web app in English (one of 11 UI languages), on the mock API with demo data.
 ## Getting started (any computer)
 Requirements: Git and Node.js 22.12+ (LTS) with npm.
 ```sh
-git clone https://github.com/taaaniel/BeeCircle.git
-cd BeeCircle/BeeCircleWEB
+git clone https://github.com/taaaniel/BeeCircleApp.git
+cd BeeCircleApp/BeeCircleWEB
 npm ci                       # exact versions from package-lock.json
 npm run dev                  # app on http://localhost:5173 (mock API on, demo login)
 npm run storybook            # component library on http://localhost:6006
