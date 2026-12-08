@@ -36,7 +36,7 @@ BeeCircle is a web-first MVP (React + TypeScript + Vite + Material UI) for beeke
 - WEB-014 Dashboard: one page with sections combined by permissions, not role names — personal (membership card, events, messages, own fees), board (member and protocol stats, quick actions), treasurer (fees paid/unpaid, amounts in PLN from grosz), admin (users, associations, system status). Mock `GET /api/associations/{aid}/dashboard` returns only sections permitted in that association (D025).
 - Demo data: Maria Wiśniewska is treasurer in "Nektar" and secretary in "Lipowy Miód", which shows the multi-association rule in practice.
 - Work was done by two implementation agents, then verified in the main session: typecheck, lint, format, 352 unit tests, build, 18 e2e tests. Visual QA against Figma still pending.
-- Commit: see `git log` (WEB-014/015 commit of 2026-12-08).
+- Commit f62f210.
 
 ## Open questions (owner decisions pending)
 - Approve the role→permission map, member statuses/archive rules (D024) and dashboard sections (D025); mobile bottom nav "More" item for >5 modules; audit committee access to fees.
